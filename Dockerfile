@@ -1,4 +1,4 @@
-FROM alpine:3.21 AS base
+FROM alpine:3.23 AS base
 FROM base AS build
 
 ARG VS_VERSION=1.20.6 \
