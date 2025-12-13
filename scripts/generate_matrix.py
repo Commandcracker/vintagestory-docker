@@ -17,17 +17,17 @@ def main():
 
     for version in game_versions:
         version_name = version["name"]
-        if "rc" not in version_name and "pre" not in version_name:
+        if "rc" not in version_name and "pre" not in version_name and "dev" not in version_name:
             stable_versions.append(version_name)
         else:
             unstable_versions.append(version_name)
 
-    latest_stable = stable_versions[0] if stable_versions else exit("No stable version found")
-    latest_unstable = unstable_versions[0] if unstable_versions else exit("No unstable version found")
+    latest_stable = stable_versions[-1] if stable_versions else exit("No stable version found")
+    latest_unstable = unstable_versions[-1] if unstable_versions else exit("No unstable version found")
 
     versions = [
-        {"VS_VERSION": latest_stable[1:], "VS_TYPE": "stable"},
-        {"VS_VERSION": latest_unstable[1:], "VS_TYPE": "unstable"}
+        {"VS_VERSION": latest_stable, "VS_TYPE": "stable"},
+        {"VS_VERSION": latest_unstable, "VS_TYPE": "unstable"}
     ]
 
     print(json.dumps({"include": versions}))
